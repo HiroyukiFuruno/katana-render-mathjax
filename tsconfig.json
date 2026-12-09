@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "lib": ["ES2024", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "resolvePackageJsonImports": true,
+    "strict": true,
+    "noImplicitAny": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "strictNullChecks": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "useUnknownInCatchVariables": true,
+    "noEmit": true,
+    "types": ["node", "bun"]
+  },
+  "include": [
+    "scripts/**/*.ts",
+    "src/markdown/diagram_runtime/source/**/*.ts"
+  ],
+  "exclude": [
+    "src/markdown/diagram_runtime/generated/**",
+    "vendor/**",
+    "target/**",
+    "tmp/**"
+  ]
+}
