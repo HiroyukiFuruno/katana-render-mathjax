@@ -1,0 +1,13 @@
+{
+  "name": "katana-render-mathjax-bundle",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "runtime-bundle:build": "bun run scripts/runtime-bundles/bundle-runtime.ts --write",
+    "runtime-bundle:check": "bun run scripts/runtime-bundles/bundle-runtime.ts --check"
+  },
+  "devDependencies": {
+    "@mathjax/src": "4.1.3",
+    "katana-diagram-bridge-scripts": "github:HiroyukiFuruno/katana-diagram-bridge#7a779c026fae9f68dfc6f2abe6d40c9a2ad0fe54"
+  }
+}
