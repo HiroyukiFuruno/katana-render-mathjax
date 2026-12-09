@@ -1,0 +1,3 @@
+*.rs text eol=lf
+/vendor/mathjax/** -text
+/src/markdown/diagram_runtime/generated/** -text
