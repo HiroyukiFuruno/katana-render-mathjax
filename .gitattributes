@@ -1,3 +1,6 @@
 *.rs text eol=lf
+/src/markdown/mathjax_renderer/js_runtime/render_mathjax.js text eol=lf
+/src/markdown/diagram_runtime/source/mathjax/runtime_definition.ts text eol=lf
+/scripts/runtime-bundles/bundle-runtime.ts text eol=lf
 /vendor/mathjax/** -text
 /src/markdown/diagram_runtime/generated/** -text
