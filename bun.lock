@@ -8,7 +8,7 @@
         "@biomejs/biome": "2.6.10",
         "@mathjax/src": "4.1.3",
         "katana-diagram-bridge-scripts": "github:HiroyukiFuruno/katana-diagram-bridge#7a779c026fae9f68dfc6f2abe6d40c9a2ad0fe54",
-        "katana-render-validation": "github:HiroyukiFuruno/katana-render-validation#c50ef1a2166b9c82250a5f4a5223442d7846f125",
+        "katana-render-validation": "github:HiroyukiFuruno/katana-render-validation#0f15d5ddf3298fc68b1ed29a1d9f6fef3438343a",
         "p-map": "7.1.2",
       },
     },
@@ -190,7 +190,7 @@
 
     "katana-diagram-bridge-scripts": ["katana-diagram-bridge-scripts@github:HiroyukiFuruno/katana-diagram-bridge#7a779c0", { "dependencies": { "@rollup/plugin-commonjs": "29.1.0", "@rollup/plugin-node-resolve": "16.0.3", "@rollup/plugin-swc": "0.4.1", "@swc/core": "1.16.30", "acorn": "8.19.0", "css-tree": "3.2.1", "katana-render-validation": "github:HiroyukiFuruno/katana-render-validation#e4767453406930d8f51cd2bf1eb7cc9af071b0e5", "magic-string": "1.4.5", "rollup": "4.70.0", "source-map-js": "1.3.0", "terser": "5.51.4", "zod": "4.6.7" } }, "HiroyukiFuruno-katana-diagram-bridge-7a779c0", "sha512-TvJHyiP5IhLCFNBS0jd6X8w5CoKwGhCD3kzPLrZHdcb1IQmKdTIlyw+JV7MJLLIscawmIahrlaUqLv10X2ulqg=="],
 
-    "katana-render-validation": ["katana-render-validation@github:HiroyukiFuruno/katana-render-validation#c50ef1a", { "dependencies": { "@swc/core": "1.16.30", "acorn": "8.19.0", "acorn-loose": "8.5.2", "acorn-walk": "8.3.5", "magic-string": "1.4.5", "playwright": "1.65.2", "source-map-js": "1.3.0", "zod": "4.6.7" } }, "HiroyukiFuruno-katana-render-validation-c50ef1a", "sha512-Nscg2HGx8A0n352nimeYNeHZ05X9bnTNvL+NUPzq/xqzMvKwyUDCOKcpaApcKXAltvfMZpEUT39XsK+wWH0BtQ=="],
+    "katana-render-validation": ["katana-render-validation@github:HiroyukiFuruno/katana-render-validation#0f15d5d", { "dependencies": { "@swc/core": "1.16.30", "acorn": "8.19.0", "acorn-loose": "8.5.2", "acorn-walk": "8.3.5", "magic-string": "1.4.5", "playwright": "1.65.2", "source-map-js": "1.3.0", "zod": "4.6.7" } }, "HiroyukiFuruno-katana-render-validation-0f15d5d", "sha512-LLo3TVv0xtDxmVvSj+2dB4BYIRE+2eSPuTrFhOBo8wDjjJ5pN+5PIbB8ijGPsvEWGPZAcaiJe5FtFA+ctxX00A=="],
 
     "lru-cache": ["lru-cache@11.5.4", "", {}, "sha512-B8nJCTi8JuSaDBg0tBdnImV6j5O2CXaqKfdj24ZTCFbyivN8KZ2Z+RL3aHjwJAfLutD9cNnObG4SIgW4gMufiw=="],
 
