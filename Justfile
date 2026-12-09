@@ -20,3 +20,6 @@ rust-facts-host-prebuild:
 
 mathjax-owned-evidence:
     NODE_ENV=test bun scripts/runtime-bundles/runtime-mathjax-audit-evidence.ts
+
+mathjax-owned-evidence-check: mathjax-owned-evidence
+    NODE_ENV=test bun test --path-ignore-patterns 'tmp/**' ./scripts/runtime-bundles/runtime-unused-mathjax_test.ts ./scripts/runtime-bundles/runtime-mathjax-audit-evidence_test.ts

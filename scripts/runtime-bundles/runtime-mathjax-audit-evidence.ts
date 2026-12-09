@@ -106,15 +106,16 @@ export function validateMathJaxAuditEvidence(root: string, value: unknown) {
   const receipt = receiptSchema.parse(value);
   const directory = receipt.directory;
   verifyEvidenceDirectory(root, receipt.root, directory);
-  if (
-    !isDeepStrictEqual(receipt.argv, [
-      fs.realpathSync(process.execPath),
-      path.join(root, source),
-    ]) ||
-    receipt.bunVersion !== Bun.version ||
-    !isDeepStrictEqual(receipt.environment, environment())
-  )
-    throw new Error("MathJax evidence producer/tool/environment mismatch");
+  const actualEnvironment = environment();
+  const environmentKeys = new Set([...Object.keys(receipt.environment), ...Object.keys(actualEnvironment)]);
+  const mismatches = [...environmentKeys]
+    .filter((key) => receipt.environment[key] !== actualEnvironment[key])
+    .map((key) => `environment.${key}`);
+  if (!isDeepStrictEqual(receipt.argv, [fs.realpathSync(process.execPath), path.join(root, source)]))
+    mismatches.push("argv");
+  if (receipt.bunVersion !== Bun.version) mismatches.push("bunVersion");
+  if (mismatches.length > 0)
+    throw new Error(`MathJax evidence producer/tool/environment mismatch (${mismatches.join(", ")})`);
   if (
     !sameFileRecords(receipt.inputsBefore, receipt.inputsAfter) ||
     !sameFileRecords(receipt.inputsAfter, inputs(root))

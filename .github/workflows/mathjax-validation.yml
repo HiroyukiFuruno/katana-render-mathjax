@@ -44,8 +44,4 @@ jobs:
       - run: bun install --frozen-lockfile
       # The owner receipt is created by the pinned Rust Facts host before audit evidence.
       - run: just rust-facts-host-prebuild
-      - run: just mathjax-owned-evidence
-      - run: >-
-          bun test --path-ignore-patterns 'tmp/**'
-          ./scripts/runtime-bundles/runtime-unused-mathjax_test.ts
-          ./scripts/runtime-bundles/runtime-mathjax-audit-evidence_test.ts
+      - run: just mathjax-owned-evidence-check
