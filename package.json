@@ -7,7 +7,10 @@
     "runtime-bundle:check": "bun run scripts/runtime-bundles/bundle-runtime.ts --check"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.10",
     "@mathjax/src": "4.1.3",
-    "katana-diagram-bridge-scripts": "github:HiroyukiFuruno/katana-diagram-bridge#7a779c026fae9f68dfc6f2abe6d40c9a2ad0fe54"
+    "katana-diagram-bridge-scripts": "github:HiroyukiFuruno/katana-diagram-bridge#7a779c026fae9f68dfc6f2abe6d40c9a2ad0fe54",
+    "katana-render-validation": "github:HiroyukiFuruno/katana-render-validation#c50ef1a2166b9c82250a5f4a5223442d7846f125",
+    "p-map": "7.1.2"
   }
 }
