@@ -142,6 +142,21 @@ mod tests {
         assert!(!MathJaxRenderConfig::display(&input(serde_json::json!({}))));
     }
 
+    #[test]
+    fn bundled_renderer_uses_the_embedded_runtime_fixture() -> Result<(), RenderError> {
+        let mut input = input(serde_json::json!({"display": false}));
+        input.source = "x^2".to_string();
+        let renderer = MathJaxRenderer::with_bundled_runtime_path(
+            std::env::temp_dir().join("mathjax-bundled-test.js"),
+        );
+
+        let output = renderer.render(&input)?;
+
+        assert!(output.svg.contains("<svg"));
+        assert!(output.diagnostics.errors.is_empty());
+        Ok(())
+    }
+
     fn input(vendor_config: serde_json::Value) -> RenderInput {
         RenderInput {
             kind: DiagramKind::MathJax,
