@@ -1,6 +1,6 @@
-import { RuntimeBundleDefinition } from "#shared/runtime_bundle";
+import { RuntimeBundleDefinition } from "katana-diagram-bridge-scripts/bundle/runtime_bundle";
 
-const MATHJAX_JS_RUNTIME = "crates/katana-render-runtime/src/markdown/mathjax_renderer/js_runtime";
+const MATHJAX_JS_RUNTIME = "src/markdown/mathjax_renderer/js_runtime";
 
 export const MathJaxRuntimeBundleDefinition = {
   create(): RuntimeBundleDefinition {
