@@ -18,8 +18,16 @@ rust-facts-host-prebuild:
     @CARGO_TARGET_DIR={{quote(REPO_ROOT + "/target")}} {{CARGO}} metadata --locked --format-version 1 | bun scripts/mathjax/rust-facts-owner-sources.ts {{quote(REPO_ROOT)}}
     bun scripts/runtime-bundles/runtime-rust-facts-host.ts prepare {{quote(REPO_ROOT)}}
 
+# Verify the pinned MathJax import and tool inputs before producing evidence.
+mathjax-import-pin-preflight:
+    NODE_ENV=test bun scripts/runtime-bundles/runtime-mathjax-audit-evidence.ts preflight
+
 mathjax-owned-evidence:
     NODE_ENV=test bun scripts/runtime-bundles/runtime-mathjax-audit-evidence.ts
 
+mathjax-owned-evidence-verify:
+    NODE_ENV=test bun scripts/runtime-bundles/runtime-mathjax-audit-evidence.ts verify
+
 mathjax-owned-evidence-check: mathjax-owned-evidence
     NODE_ENV=test bun test --path-ignore-patterns 'tmp/**' ./scripts/runtime-bundles/runtime-unused-mathjax_test.ts ./scripts/runtime-bundles/runtime-mathjax-audit-evidence_test.ts
+    just mathjax-owned-evidence-verify

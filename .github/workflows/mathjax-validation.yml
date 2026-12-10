@@ -42,6 +42,7 @@ jobs:
         with:
           tool: just
       - run: bun install --frozen-lockfile
+      - run: just mathjax-import-pin-preflight
       # The owner receipt is created by the pinned Rust Facts host before audit evidence.
       - run: just rust-facts-host-prebuild
       - run: just mathjax-owned-evidence-check
