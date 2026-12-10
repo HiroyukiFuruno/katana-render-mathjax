@@ -13,6 +13,24 @@ resolver = "2"
 members = ["crates/katana-mathjax-rust-facts"]
 default-members = ["."]
 
+[profile.dev]
+debug = 1
+
+# WHY: Keep the font shaping paths optimized in debug and coverage builds, as in KRR.
+[profile.dev.package.harfrust]
+opt-level = 2
+
+[profile.dev.package.read-fonts]
+opt-level = 2
+
+[profile.dev.package.font-types]
+opt-level = 2
+
+[profile.krr-coverage]
+inherits = "dev"
+debug = 0
+incremental = false
+
 [workspace.dependencies]
 syn = { version = "3", features = ["full", "visit"] }
 object = { version = "0.41.0", default-features = false, features = ["read", "std"] }
