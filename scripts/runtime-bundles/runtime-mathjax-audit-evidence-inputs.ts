@@ -77,6 +77,24 @@ function mathJaxInputTree(root: string, tree: string) {
   return files;
 }
 
+function bridgeBundleTree(root: string): string {
+  const resolver = createRequire(path.join(root, "package.json"));
+  const entry = canonicalRegularFile(
+    resolver.resolve("katana-diagram-bridge-scripts/bundle/bundle-runtime"),
+    "MathJax Bridge bundle-runtime export",
+  );
+  const relative = path.relative(root, path.dirname(entry));
+  if (
+    !relative ||
+    relative === ".." ||
+    relative.startsWith(`..${path.sep}`) ||
+    path.isAbsolute(relative)
+  ) {
+    throw new Error("MathJax Bridge bundle must remain inside the owner root");
+  }
+  return relative;
+}
+
 export function runtimeUnusedImportInputs(root: string) {
   return runtimeUnusedImportScan(root, RUNTIME_UNUSED_REGRESSION_TESTS, canonicalRegularFile);
 }
@@ -113,7 +131,7 @@ export function inputs(root: string): FileRecord[] {
   files.push(...imported.sources, ...imported.dedicatedTools);
   const trees = [
     "scripts/runtime-bundles",
-    "node_modules/katana-diagram-bridge-scripts/scripts/bundle",
+    bridgeBundleTree(root),
     "node_modules/katana-render-validation/scripts/runtime-bundles",
     "node_modules/katana-render-validation/scripts/native-build",
     "node_modules/@mathjax/src/mjs",

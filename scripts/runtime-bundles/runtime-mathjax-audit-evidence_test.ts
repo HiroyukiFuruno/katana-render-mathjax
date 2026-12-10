@@ -1,6 +1,7 @@
 import { afterAll, expect, setDefaultTimeout, test } from "bun:test";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
 import { z } from "zod";
@@ -65,12 +66,9 @@ test("definitions import scan resolves the real aliases without external package
     (file) => fs.realpathSync(file),
   );
   expect(inputs.tools).toHaveLength(2);
-  expect(inputs.tools).toContain(
-    path.join(root, "node_modules/katana-diagram-bridge-scripts/scripts/bundle/bundle-runtime.ts"),
-  );
-  expect(inputs.tools).toContain(
-    path.join(root, "node_modules/katana-diagram-bridge-scripts/scripts/bundle/runtime_bundle.ts"),
-  );
+  const resolve = createRequire(path.join(root, "package.json")).resolve;
+  expect(inputs.tools).toContain(resolve("katana-diagram-bridge-scripts/bundle/bundle-runtime"));
+  expect(inputs.tools).toContain(resolve("katana-diagram-bridge-scripts/bundle/runtime_bundle"));
   expect(inputs.dedicatedTools).toEqual([]);
   expect(inputs.sources).toHaveLength(2);
   expect(inputs.sources).toContain(

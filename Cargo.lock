@@ -900,17 +900,50 @@ dependencies = [
 [[package]]
 name = "katana-diagram-bridge"
 version = "0.1.0"
-source = "git+https://github.com/HiroyukiFuruno/katana-diagram-bridge.git?rev=91ed387c850dbb7a25b14f4ca8a917a31f8e0a65#91ed387c850dbb7a25b14f4ca8a917a31f8e0a65"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4ee818866f33a3ddac1e364e5843b8143b4500399869181b74a6dd53ac0288fb"
 dependencies = [
  "cssparser",
  "cssparser-color",
- "katana-js-runtime",
- "katana-render-support",
- "katana-svg-engine",
+ "katana-js-runtime 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "katana-render-support 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "katana-svg-engine 0.4.26 (registry+https://github.com/rust-lang/crates.io-index)",
  "kurbo",
  "skia-safe",
  "svgtypes",
  "tracing",
+]
+
+[[package]]
+name = "katana-diagram-bridge"
+version = "0.1.0"
+source = "git+https://github.com/HiroyukiFuruno/katana-diagram-bridge.git?rev=91ed387c850dbb7a25b14f4ca8a917a31f8e0a65#91ed387c850dbb7a25b14f4ca8a917a31f8e0a65"
+dependencies = [
+ "cssparser",
+ "cssparser-color",
+ "katana-js-runtime 0.1.0 (git+https://github.com/HiroyukiFuruno/katana-js-runtime.git?rev=8f9624707b08328d0754eb8460acdcd0fd47b617)",
+ "katana-render-support 0.1.0 (git+https://github.com/HiroyukiFuruno/katana-render-support.git?rev=c9f13dbc11be213bb6b411161720f46028ff8468)",
+ "katana-svg-engine 0.4.26 (git+https://github.com/HiroyukiFuruno/katana-svg-engine.git?rev=ab6002d8b2a7b3a93eb7a8ea2f1693bd9863cf15)",
+ "kurbo",
+ "skia-safe",
+ "svgtypes",
+ "tracing",
+]
+
+[[package]]
+name = "katana-js-runtime"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ee2b4ad1f14cd9df81baad220a10796928dfc0956d8b25f1a6163f7669a1b4fa"
+dependencies = [
+ "fslock",
+ "gzip-header",
+ "home",
+ "miniz_oxide 0.9.1",
+ "sha2",
+ "temporal_capi",
+ "tracing",
+ "which",
 ]
 
 [[package]]
@@ -941,6 +974,17 @@ dependencies = [
 [[package]]
 name = "katana-render-contract"
 version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ad85f60c8374acfc1760262b9cd8f7780c7a23e8dd648e7bc7be23b809f24487"
+dependencies = [
+ "serde",
+ "serde_json",
+ "thiserror",
+]
+
+[[package]]
+name = "katana-render-contract"
+version = "0.1.0"
 source = "git+https://github.com/HiroyukiFuruno/katana-render-contract.git?rev=b2b18c2090f3b1c7e84df46fecc5a1bc0926ce2c#b2b18c2090f3b1c7e84df46fecc5a1bc0926ce2c"
 dependencies = [
  "serde",
@@ -952,10 +996,10 @@ dependencies = [
 name = "katana-render-mathjax"
 version = "0.4.26"
 dependencies = [
- "katana-diagram-bridge",
- "katana-js-runtime",
- "katana-render-contract",
- "katana-render-support",
+ "katana-diagram-bridge 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "katana-js-runtime 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "katana-render-contract 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "katana-render-support 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "serde",
  "serde_json",
  "tempfile",
@@ -970,11 +1014,11 @@ dependencies = [
  "anyhow",
  "brotli-decompressor",
  "clap",
- "katana-diagram-bridge",
- "katana-js-runtime",
- "katana-render-contract",
- "katana-render-support",
- "katana-svg-engine",
+ "katana-diagram-bridge 0.1.0 (git+https://github.com/HiroyukiFuruno/katana-diagram-bridge.git?rev=91ed387c850dbb7a25b14f4ca8a917a31f8e0a65)",
+ "katana-js-runtime 0.1.0 (git+https://github.com/HiroyukiFuruno/katana-js-runtime.git?rev=8f9624707b08328d0754eb8460acdcd0fd47b617)",
+ "katana-render-contract 0.1.0 (git+https://github.com/HiroyukiFuruno/katana-render-contract.git?rev=b2b18c2090f3b1c7e84df46fecc5a1bc0926ce2c)",
+ "katana-render-support 0.1.0 (git+https://github.com/HiroyukiFuruno/katana-render-support.git?rev=c9f13dbc11be213bb6b411161720f46028ff8468)",
+ "katana-svg-engine 0.4.26 (git+https://github.com/HiroyukiFuruno/katana-svg-engine.git?rev=ab6002d8b2a7b3a93eb7a8ea2f1693bd9863cf15)",
  "moka",
  "serde",
  "serde_json",
@@ -1000,9 +1044,10 @@ dependencies = [
 [[package]]
 name = "katana-render-support"
 version = "0.1.0"
-source = "git+https://github.com/HiroyukiFuruno/katana-render-support.git?rev=c9f13dbc11be213bb6b411161720f46028ff8468#c9f13dbc11be213bb6b411161720f46028ff8468"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ebd52545418157cb885ffcc76a3efe26d6143dbf8bd9d07afa6291941a58ff0f"
 dependencies = [
- "katana-render-contract",
+ "katana-render-contract 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "moka",
  "nix",
  "same-file",
@@ -1013,6 +1058,78 @@ dependencies = [
  "thiserror",
  "tracing",
  "xmltree",
+]
+
+[[package]]
+name = "katana-render-support"
+version = "0.1.0"
+source = "git+https://github.com/HiroyukiFuruno/katana-render-support.git?rev=c9f13dbc11be213bb6b411161720f46028ff8468#c9f13dbc11be213bb6b411161720f46028ff8468"
+dependencies = [
+ "katana-render-contract 0.1.0 (git+https://github.com/HiroyukiFuruno/katana-render-contract.git?rev=b2b18c2090f3b1c7e84df46fecc5a1bc0926ce2c)",
+ "moka",
+ "same-file",
+ "serde",
+ "serde_json",
+ "sha2",
+ "thiserror",
+ "tracing",
+ "xmltree",
+]
+
+[[package]]
+name = "katana-svg-engine"
+version = "0.4.26"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "865e07e97a1148a2f90bae462cf12d89bfd9cea185fc2912555b9bfbe32f25e5"
+dependencies = [
+ "base64",
+ "bytemuck",
+ "cssparser",
+ "cssparser-color",
+ "data-url",
+ "flate2",
+ "fontdb",
+ "fontique",
+ "gif",
+ "harfrust 0.12.0",
+ "harfrust 0.16.2",
+ "icu_properties",
+ "image-webp",
+ "imagesize",
+ "katana-render-support 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "kurbo",
+ "log",
+ "moka",
+ "nix",
+ "objc2",
+ "objc2-core-foundation",
+ "objc2-core-graphics",
+ "objc2-core-text",
+ "read-fonts 0.47.0",
+ "reflink-copy",
+ "rgb",
+ "roxmltree",
+ "rustybuzz",
+ "same-file",
+ "serde",
+ "serde_json",
+ "sha2",
+ "simplecss",
+ "siphasher",
+ "skia-safe",
+ "skrifa",
+ "strict-num 0.2.0",
+ "svgtypes",
+ "tempfile",
+ "thiserror",
+ "tiny-skia",
+ "tiny-skia-path",
+ "unicode-bidi",
+ "unicode-script",
+ "unicode-vo",
+ "write-fonts",
+ "xmlwriter",
+ "zune-jpeg",
 ]
 
 [[package]]
@@ -1034,7 +1151,7 @@ dependencies = [
  "icu_properties",
  "image-webp",
  "imagesize",
- "katana-render-support",
+ "katana-render-support 0.1.0 (git+https://github.com/HiroyukiFuruno/katana-render-support.git?rev=c9f13dbc11be213bb6b411161720f46028ff8468)",
  "kurbo",
  "log",
  "moka",
