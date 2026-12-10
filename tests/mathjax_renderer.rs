@@ -5,6 +5,9 @@ use katana_render_mathjax::{
 use serde_json::json;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
+#[path = "mathjax_renderer/runtime_path_environment.rs"]
+mod runtime_path_environment;
+
 static TEMP_ID: AtomicUsize = AtomicUsize::new(0);
 
 #[test]
@@ -123,6 +126,32 @@ fn resolver_forwards_mathjax_request() -> Result<(), Box<dyn std::error::Error>>
     assert!(output.svg.contains("data-dark-mode=\"true\""));
     assert!(output.diagnostics.errors.is_empty());
     Ok(())
+}
+
+#[test]
+fn resolver_preserves_explicit_runtime_path() -> Result<(), Box<dyn std::error::Error>> {
+    let runtime = TempMathJaxRuntime::create(CUSTOM_MATHJAX_RUNTIME)?;
+    let (path, _renderer) = RuntimePathResolver::resolve_renderer(
+        RenderKind::MathJax,
+        Some(runtime.path.clone()),
+        None,
+    )?;
+
+    assert_eq!(path, runtime.path);
+    assert_eq!(
+        RuntimePathResolver::resolve(RenderKind::MathJax, Some(path.clone()))?,
+        path
+    );
+    Ok(())
+}
+
+#[test]
+fn resolver_rejects_non_mathjax_kind() {
+    let result = RuntimePathResolver::resolve_renderer(RenderKind::Mermaid, None, None);
+    assert!(matches!(result, Err(RenderError::UnsupportedKind)));
+
+    let result = RuntimePathResolver::resolve(RenderKind::Mermaid, None);
+    assert!(matches!(result, Err(RenderError::UnsupportedKind)));
 }
 
 #[test]
