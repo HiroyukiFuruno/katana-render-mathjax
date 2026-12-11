@@ -1,6 +1,6 @@
 [package]
 name = "katana-render-mathjax"
-version = "0.4.26"
+version = "0.4.27"
 edition = "2024"
 rust-version = "1.96.0"
 license = "MIT"
@@ -43,7 +43,7 @@ name = "mathjax_renderer"
 path = "tests/mathjax_renderer.rs"
 
 [dependencies]
-katana-diagram-bridge = { version = "=0.1.0" }
+katana-diagram-bridge = { version = "0.1.1" }
 katana-render-contract = { version = "=0.1.0" }
 katana-render-support = { version = "=0.1.0" }
 katana-js-runtime = { version = "=0.1.0" }

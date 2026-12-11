@@ -900,14 +900,13 @@ dependencies = [
 [[package]]
 name = "katana-diagram-bridge"
 version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4ee818866f33a3ddac1e364e5843b8143b4500399869181b74a6dd53ac0288fb"
+source = "git+https://github.com/HiroyukiFuruno/katana-diagram-bridge.git?rev=91ed387c850dbb7a25b14f4ca8a917a31f8e0a65#91ed387c850dbb7a25b14f4ca8a917a31f8e0a65"
 dependencies = [
  "cssparser",
  "cssparser-color",
- "katana-js-runtime 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
- "katana-render-support 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
- "katana-svg-engine 0.4.26 (registry+https://github.com/rust-lang/crates.io-index)",
+ "katana-js-runtime 0.1.0 (git+https://github.com/HiroyukiFuruno/katana-js-runtime.git?rev=8f9624707b08328d0754eb8460acdcd0fd47b617)",
+ "katana-render-support 0.1.0 (git+https://github.com/HiroyukiFuruno/katana-render-support.git?rev=c9f13dbc11be213bb6b411161720f46028ff8468)",
+ "katana-svg-engine 0.4.26",
  "kurbo",
  "skia-safe",
  "svgtypes",
@@ -916,14 +915,15 @@ dependencies = [
 
 [[package]]
 name = "katana-diagram-bridge"
-version = "0.1.0"
-source = "git+https://github.com/HiroyukiFuruno/katana-diagram-bridge.git?rev=91ed387c850dbb7a25b14f4ca8a917a31f8e0a65#91ed387c850dbb7a25b14f4ca8a917a31f8e0a65"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0a6a9ca9ecf56cfdfb36462fad53af64c3584f2178aa4e56d68334b42693dd68"
 dependencies = [
  "cssparser",
  "cssparser-color",
- "katana-js-runtime 0.1.0 (git+https://github.com/HiroyukiFuruno/katana-js-runtime.git?rev=8f9624707b08328d0754eb8460acdcd0fd47b617)",
- "katana-render-support 0.1.0 (git+https://github.com/HiroyukiFuruno/katana-render-support.git?rev=c9f13dbc11be213bb6b411161720f46028ff8468)",
- "katana-svg-engine 0.4.26 (git+https://github.com/HiroyukiFuruno/katana-svg-engine.git?rev=ab6002d8b2a7b3a93eb7a8ea2f1693bd9863cf15)",
+ "katana-js-runtime 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "katana-render-support 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "katana-svg-engine 0.4.27",
  "kurbo",
  "skia-safe",
  "svgtypes",
@@ -994,9 +994,9 @@ dependencies = [
 
 [[package]]
 name = "katana-render-mathjax"
-version = "0.4.26"
+version = "0.4.27"
 dependencies = [
- "katana-diagram-bridge 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "katana-diagram-bridge 0.1.1",
  "katana-js-runtime 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "katana-render-contract 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "katana-render-support 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
@@ -1014,11 +1014,11 @@ dependencies = [
  "anyhow",
  "brotli-decompressor",
  "clap",
- "katana-diagram-bridge 0.1.0 (git+https://github.com/HiroyukiFuruno/katana-diagram-bridge.git?rev=91ed387c850dbb7a25b14f4ca8a917a31f8e0a65)",
+ "katana-diagram-bridge 0.1.0",
  "katana-js-runtime 0.1.0 (git+https://github.com/HiroyukiFuruno/katana-js-runtime.git?rev=8f9624707b08328d0754eb8460acdcd0fd47b617)",
  "katana-render-contract 0.1.0 (git+https://github.com/HiroyukiFuruno/katana-render-contract.git?rev=b2b18c2090f3b1c7e84df46fecc5a1bc0926ce2c)",
  "katana-render-support 0.1.0 (git+https://github.com/HiroyukiFuruno/katana-render-support.git?rev=c9f13dbc11be213bb6b411161720f46028ff8468)",
- "katana-svg-engine 0.4.26 (git+https://github.com/HiroyukiFuruno/katana-svg-engine.git?rev=ab6002d8b2a7b3a93eb7a8ea2f1693bd9863cf15)",
+ "katana-svg-engine 0.4.26",
  "moka",
  "serde",
  "serde_json",
@@ -1079,8 +1079,7 @@ dependencies = [
 [[package]]
 name = "katana-svg-engine"
 version = "0.4.26"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "865e07e97a1148a2f90bae462cf12d89bfd9cea185fc2912555b9bfbe32f25e5"
+source = "git+https://github.com/HiroyukiFuruno/katana-svg-engine.git?rev=ab6002d8b2a7b3a93eb7a8ea2f1693bd9863cf15#ab6002d8b2a7b3a93eb7a8ea2f1693bd9863cf15"
 dependencies = [
  "base64",
  "bytemuck",
@@ -1096,7 +1095,7 @@ dependencies = [
  "icu_properties",
  "image-webp",
  "imagesize",
- "katana-render-support 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "katana-render-support 0.1.0 (git+https://github.com/HiroyukiFuruno/katana-render-support.git?rev=c9f13dbc11be213bb6b411161720f46028ff8468)",
  "kurbo",
  "log",
  "moka",
@@ -1134,8 +1133,9 @@ dependencies = [
 
 [[package]]
 name = "katana-svg-engine"
-version = "0.4.26"
-source = "git+https://github.com/HiroyukiFuruno/katana-svg-engine.git?rev=ab6002d8b2a7b3a93eb7a8ea2f1693bd9863cf15#ab6002d8b2a7b3a93eb7a8ea2f1693bd9863cf15"
+version = "0.4.27"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "35d44c334642742b35145fae9dc55a4237a565f55f259a151b453ff4d17f6810"
 dependencies = [
  "base64",
  "bytemuck",
@@ -1151,7 +1151,7 @@ dependencies = [
  "icu_properties",
  "image-webp",
  "imagesize",
- "katana-render-support 0.1.0 (git+https://github.com/HiroyukiFuruno/katana-render-support.git?rev=c9f13dbc11be213bb6b411161720f46028ff8468)",
+ "katana-render-support 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
  "kurbo",
  "log",
  "moka",
