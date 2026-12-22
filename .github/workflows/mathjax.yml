@@ -23,7 +23,7 @@ jobs:
     steps:
       - id: local
         continue-on-error: true
-        uses: HiroyukiFuruno/katana-render-validation/.github/actions/macos-proof@a3c8cca58277fb7da4695024fbe66a2b2d737046
+        uses: HiroyukiFuruno/katana-render-validation/.github/actions/macos-proof@1895781d9ec1bbbe6ed7cb75fa3b367c054e7856
         with:
           token: ${{ github.token }}
 
