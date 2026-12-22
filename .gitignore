@@ -1,3 +1,4 @@
 /target/
 /node_modules/
 /tmp/
+/.moon/cache/krr-terminal-report.lock
